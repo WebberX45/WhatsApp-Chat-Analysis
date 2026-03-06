@@ -1,106 +1,165 @@
-# Cat vs Dog Image Classification
+# WhatsApp Chat Analyzer
 
-Welcome to my **Cat vs Dog Image Classification** project. In this project, I built a **Deep Learning model using Convolutional Neural Networks (CNNs)** to classify images of cats and dogs.
+Welcome to my **WhatsApp Chat Analyzer** project. In this project, I built an **interactive data analysis application using Python and Streamlit** that analyzes exported WhatsApp chat data and generates meaningful insights.
 
-The objective of this project is to train a model that can automatically identify whether an input image belongs to a **cat or a dog** using computer vision techniques.
+The system processes chat files and provides **statistics, visualizations, word clouds, emoji analysis, and activity patterns** to understand communication behavior within a conversation.
 
 ---
 
 ## Dataset
 
-The dataset used in this project is the **Dogs vs Cats Dataset**, available on Kaggle.
+The dataset used in this project is an **exported WhatsApp chat file (.txt)** obtained directly from WhatsApp.
 
-Dataset link:  
-https://www.kaggle.com/datasets/moazeldsokyx/dogs-vs-cats
+Users can export chat data from WhatsApp using:
 
-The dataset contains thousands of labeled images belonging to two categories:
+WhatsApp → Chat → Export Chat → Without Media
 
-- **Cat**
-- **Dog**
+The exported file contains:
 
-These images are used to train and evaluate the deep learning model.
+- Timestamp
+- Sender name
+- Message content
+
+This data is then processed to extract structured information for analysis.
 
 ---
 
 ## Tools & Libraries
 
-- **Python**
-- **TensorFlow**
-- **Keras**
-- **NumPy**
-- **Matplotlib**
-- **OpenCV**
-- **Google Colab**
+### Programming
+- Python
+
+### Libraries
+- Pandas
+- Matplotlib
+- Seaborn
+- WordCloud
+- Emoji
+- URLExtract
+
+### Framework
+- Streamlit (for interactive web application)
 
 ---
 
 ## Project Workflow
 
-### 1. Data Loading
-- Imported the dataset of cat and dog images.
-- Organized images into training and testing sets.
+### 1. Data Preprocessing
 
-### 2. Data Preprocessing
-- Resized images to a uniform size.
-- Normalized pixel values.
-- Applied image augmentation to improve model generalization.
+The raw WhatsApp chat text file is parsed and converted into a structured dataframe.
 
-### 3. Model Building
-A **Convolutional Neural Network (CNN)** was designed consisting of:
+Key preprocessing steps include:
 
-- Convolution layers
-- Activation functions (ReLU)
-- MaxPooling layers
-- Fully connected dense layers
-- Output layer for binary classification
+- Extracting timestamps
+- Identifying users
+- Separating messages
+- Converting dates into structured time features (Year, Month, Day, Hour, Minute)
 
-### 4. Model Training
-- The CNN model was trained on labeled cat and dog images.
-- The training process optimized weights to improve classification accuracy.
+Example preprocessing logic: :contentReference[oaicite:0]{index=0}
 
-### 5. Model Evaluation
-- Evaluated model performance using validation data.
-- Visualized training accuracy and loss.
+---
 
-### 6. Prediction
-- The trained model can classify new unseen images as either **Cat** or **Dog**.
+### 2. Feature Extraction
+
+Additional features were extracted from the chat data:
+
+- Number of messages
+- Total words
+- Media messages
+- Links shared
+- Message timestamps
+
+Statistical calculations are handled through helper functions.
+
+Example analytics functions: :contentReference[oaicite:1]{index=1}
+
+---
+
+### 3. Interactive Dashboard
+
+The analysis is displayed through a **Streamlit dashboard**, allowing users to upload their chat file and view results instantly.
+
+The dashboard provides:
+
+- Message statistics
+- Activity timelines
+- Word frequency analysis
+- Emoji distribution
+- User participation analysis
+
+Dashboard implementation: :contentReference[oaicite:2]{index=2}
+
+---
+
+## Features of the Chat Analyzer
+
+### Basic Statistics
+- Total messages
+- Total words
+- Media shared
+- Links shared
+
+### User Analysis
+- Most active users in the group
+- Percentage contribution of each user
+
+### Timeline Analysis
+- Monthly message trends
+- Daily message trends
+
+### Activity Maps
+- Most active day of the week
+- Most active month
+- Weekly activity heatmap
+
+### Text Analysis
+- Word Cloud visualization
+- Most common words used in chat
+
+### Emoji Analysis
+- Most frequently used emojis
+- Emoji distribution chart
 
 ---
 
 ## Key Insights
 
-- Convolutional Neural Networks perform very well on **image classification tasks**.
-- Data augmentation improves model performance and prevents overfitting.
-- Feature extraction through convolution layers helps identify patterns like **edges, shapes, and textures**.
+This project helps reveal interesting communication patterns such as:
+
+- Who sends the most messages
+- When users are most active
+- Commonly used words and emojis
+- Media and link sharing behavior
+- Messaging activity trends over time
 
 ---
 
 ## Real-World Applications
 
-Image classification models like this are widely used in real-world systems:
+WhatsApp chat analysis can be useful in several areas:
 
-- **Pet Detection Systems**  
-  Smart cameras can detect pets automatically.
+- **Social Media Analytics**
+  Understanding communication patterns in groups.
 
-- **Animal Monitoring Systems**  
-  Wildlife monitoring systems can classify animals from camera trap images.
+- **Customer Support Analysis**
+  Businesses can analyze chat interactions with customers.
 
-- **Security Systems**  
-  Vision systems can detect animals entering restricted areas.
+- **Community Engagement Monitoring**
+  Track participation levels in online communities.
 
-- **Mobile Applications**  
-  Apps that recognize animals from images.
+- **Sentiment & Communication Research**
+  Researchers can analyze conversational patterns.
 
-- **Autonomous Systems**  
-  Robots and drones can use computer vision to detect animals.
+- **Team Collaboration Analysis**
+  Companies can evaluate internal communication dynamics.
 
 ---
 
 ## Conclusion
 
-This project demonstrates how **Deep Learning and Convolutional Neural Networks** can be applied to solve **image classification problems**.
+This project demonstrates how **data analysis, visualization, and interactive dashboards** can transform raw chat logs into meaningful insights.
 
-By training the model on labeled image data, the system can accurately distinguish between cats and dogs, showcasing the power of **computer vision in modern AI applications**.
+By combining **Python, Streamlit, and data visualization libraries**, the application provides a simple and powerful way to analyze messaging behavior.
 
 ---
 
@@ -109,7 +168,7 @@ By training the model on labeled image data, the system can accurately distingui
 For questions, feedback, or collaboration:
 
 LinkedIn:  
-https://www.linkedin.com/in/pranav-kumar-553583394
+https://www.linkedin.com/in/pranav-kumar-553583394  
 
 Email:  
 d.sci.pranav@gmail.com
